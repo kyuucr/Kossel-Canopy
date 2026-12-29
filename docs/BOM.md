@@ -187,7 +187,7 @@ The M4x25, M3x20, M3x25 countersunk and two of the M4x8 are as the owner placed 
 | IMX219 CSI camera | 1 | On the Pi, inside the enclosure |
 | 100k NTC thermistor | 2 | Chamber and bottom-bay temperature, on the TriGorilla's free thermistor inputs. Optional; this is how this machine is set up |
 
-Kept from the printer as it was: TriGorilla board, towers, rails.
+Kept from the printer as it was: the 2020 frame with its original top and bottom corner pieces and 680 mm towers, the three tower motors, the GT2 belts and pulleys, the linear rails, and the TriGorilla board.
 
 **Not stock either**, fitted before this conversion, and the bottom section and the top of the towers are built round them:
 
