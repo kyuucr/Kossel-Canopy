@@ -419,12 +419,17 @@ def main(log):
         if o.TypeId == "App::Origin" and any(p.Name.startswith(PREFIX) for p in o.InList):
             o.Visibility = False
     objects = [(o.Name, o.TypeId, bool(getattr(o, "Visibility", True))) for o in doc.Objects]
+    if doc.License == "All rights reserved":            # FreeCAD's default, never chosen: say what README says
+        doc.License = "Mixed: the project's own parts MIT, third-party models under their own licences; the file as a whole is for non-commercial use (see README)"
+        doc.LicenseURL = "https://github.com/kyuucr/Kossel-Canopy#licence-and-credits"
     doc.saveAs(tmp)
     xml, files = merge_view(old_zip, objects, log, owners)
     final = tmp + ".zip"
     with zipfile.ZipFile(tmp) as zin, zipfile.ZipFile(final, "w", zipfile.ZIP_DEFLATED) as zout:
         for item in zin.infolist():
-            if item.filename != "GuiDocument.xml":
+            if item.filename == "Document.xml":             # saveAs named the document after the temporary file
+                zout.writestr(item, zin.read(item.filename).replace(b'<String value="kossel_merge_tmp"/>', b'<String value="kossel"/>', 1))
+            elif item.filename != "GuiDocument.xml":
                 zout.writestr(item, zin.read(item.filename))
         zout.writestr("GuiDocument.xml", xml)
         for f, data in files.items():
