@@ -1,0 +1,15 @@
+# Run in the FreeCAD GUI with CAD/build/enclosure.FCStd active (Macro > Macros... > Execute).
+# Applies the concept colours stored in each object's "ViewColor" property ("#rrggbb,transparency").
+import FreeCAD as App
+import FreeCADGui as Gui
+
+doc = App.ActiveDocument
+for o in doc.Objects:
+    if hasattr(o, "ViewColor") and o.ViewColor:
+        hexcol, tr = o.ViewColor.split(",")
+        rgb = tuple(int(hexcol[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+        vo = Gui.ActiveDocument.getObject(o.Name)
+        vo.ShapeColor = rgb
+        vo.LineColor = rgb
+        vo.Transparency = int(tr)
+Gui.SendMsgToActiveView("ViewFit")

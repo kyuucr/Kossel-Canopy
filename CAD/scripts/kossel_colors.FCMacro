@@ -1,0 +1,69 @@
+# Change the printer's main and accent colour in kossel.FCStd.
+# Run in the FreeCAD GUI with kossel.FCStd active (Macro > Macros... > Execute). Edit the two lines below first.
+#
+# It reads the present main colour from "Bottom Side Cover" and the present accent colour from "Bed Mount",
+# then gives the new colours to every object that has one of those two. So it changes the printed parts of the
+# bottom section and the approved enclosure parts together, and leaves everything else alone.
+# Save the file afterwards. A later merge (assemble_kossel.py) keeps the colours.
+MAIN = "#727980"
+ACCENT = "#ad2723"
+
+import re
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+REF = {"main": "Bottom Side Cover", "accent": "Bed Mount"}
+
+
+def rgb(hexcol):
+    return tuple(int(hexcol[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+
+
+def colour_of(vo):
+    try:
+        return tuple(vo.ShapeAppearance[0].DiffuseColor[:3])
+    except Exception:
+        return tuple(vo.ShapeColor[:3])
+
+
+def same(a, b):
+    return all(abs(x - y) < 0.004 for x, y in zip(a, b))
+
+
+def paint(vo, new):
+    try:
+        mats = list(vo.ShapeAppearance)
+        for m in mats:
+            m.DiffuseColor = new + (1.0,)
+        vo.ShapeAppearance = tuple(mats)
+    except Exception:
+        vo.ShapeColor = new
+
+
+doc, gdoc = App.ActiveDocument, Gui.ActiveDocument
+old = {}
+for key, label in REF.items():
+    objs = [o for o in doc.Objects if re.match(r"^%s\d*$" % re.escape(label), o.Label)
+            and o.TypeId in ("Part::Feature", "PartDesign::Body") and not o.Name.startswith("KV_")]
+    if not objs:
+        raise RuntimeError('no object labelled "%s": is kossel.FCStd the active document?' % label)
+    old[key] = colour_of(gdoc.getObject(objs[0].Name))
+if same(old["main"], old["accent"]):
+    raise RuntimeError("main and accent are the same colour now: the macro cannot tell the parts apart")
+new = {"main": rgb(MAIN), "accent": rgb(ACCENT)}
+count = {"main": 0, "accent": 0}
+for o in doc.Objects:
+    vo = gdoc.getObject(o.Name)
+    if vo is None or not (hasattr(vo, "ShapeAppearance") or hasattr(vo, "ShapeColor")):
+        continue
+    try:
+        c = colour_of(vo)
+    except Exception:
+        continue
+    for key in ("main", "accent"):
+        if same(c, old[key]):
+            paint(vo, new[key])
+            count[key] += 1
+            break
+App.Console.PrintMessage("kossel colours: %d objects to main %s, %d to accent %s\n" % (count["main"], MAIN, count["accent"], ACCENT))
