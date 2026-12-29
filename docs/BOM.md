@@ -187,7 +187,14 @@ The M4x25, M3x20, M3x25 countersunk and two of the M4x8 are as the owner placed 
 | IMX219 CSI camera | 1 | On the Pi, inside the enclosure |
 | 100k NTC thermistor | 2 | Chamber and bottom-bay temperature, on the TriGorilla's free thermistor inputs. Optional; this is how this machine is set up |
 
-Kept from the printer as it was: TriGorilla board, power supply, towers, rails, optical endstops.
+Kept from the printer as it was: TriGorilla board, towers, rails.
+
+**Not stock either**, fitted before this conversion, and the bottom section and the top of the towers are built round them:
+
+| Item | Qty | Notes |
+|---|---|---|
+| Mean Well LRS-350-24 power supply (24 V, 350 W) | 1 | Replaces the stock 12 V 350 W supply; it is slimmer, and the skirt's power-supply notch, brackets and spacers are made for it. The whole machine runs on 24 V |
+| Optical endstop module | 3 | Replace the stock mechanical switches. Generic clones sold as "RepRap optical endstop / limit switch": a slotted optical sensor on a small PCB with a 3-pin plug. Not the RepRap OptoEndstop 2.1 board, which looks different. They sit on the printed mounts listed under the printed parts, and the carriages' flags trigger them |
 
 **Bed.** Not the stock one, and the bed mounts, the lid and the print area here are sized for it:
 

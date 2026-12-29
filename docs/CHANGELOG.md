@@ -2,6 +2,7 @@
 
 Versions of [SPEC.md](SPEC.md), newest first. Section numbers refer to the SPEC as it was at that version.
 
+- **v0.68** BOM: the 24 V power supply and the optical endstops are upgrades, not stock (owner); README links to the release
 - **v0.67** `spool_mount_thread_test_x1` released as a test print; heat-up time note made clear (§5.12)
 - **v0.66** read-through before the release: stale and contradicting notes put right in SPEC, wiring and BOM; README picture redrawn
 - **v0.65** the four cable clips are in the CAD, on the back pipe (§5.7)
